@@ -1,0 +1,17 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'az.iticketcontrol.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId "az.iticketcontrol.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        // SERVER ÜNVANI: yalnız bu sətri dəyişin
+        buildConfigField "String", "SERVER_URL", '"https://committees-fred-beach-dishes.trycloudflare.com"'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+}

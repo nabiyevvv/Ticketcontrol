@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f5bea">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Iticketcontrol">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Iticketcontrol</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f27;--mut:#6b7280;--br:#e2e5ea;--ac:#2f5bea;--acx:#fff;--ok:#16794c;--bad:#b42318;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1e2128;--tx:#eceef2;--mut:#9aa1ad;--br:#33373f;--ac:#6f93ff;--acx:#0d1117;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:min(1500px,96vw);margin:0 auto;padding:16px 20px}
+h1{font-size:20px;margin:4px 0}h2{font-size:16px;margin:0 0 10px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:7px 13px;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit}
+.tab.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--br);border-radius:12px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+input,select{width:100%;padding:9px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+button.b{margin-top:12px;padding:9px 16px;border:0;border-radius:8px;background:var(--ac);color:var(--acx);font:inherit;cursor:pointer}
+button.p{padding:7px 12px;border:1px solid var(--ac);border-radius:8px;background:none;color:var(--ac);font:inherit;cursor:pointer;white-space:nowrap}
+button.l{background:none;border:0;color:var(--ac);cursor:pointer;font:inherit;padding:2px 6px}
+button.l.d{color:var(--bad)}
+.lg button.on{font-weight:700;text-decoration:underline}
+.ev{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid var(--br);border-radius:10px;margin-bottom:8px}
+.ev.sel{border-color:var(--ac);background:var(--bg)}.ev.sel button.p{background:var(--ac);color:var(--acx)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--br);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:12px}
+tr.grey td:not(.st){color:var(--mut);opacity:.6}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.wh{display:flex;justify-content:space-between;align-items:center;margin:14px 0 4px;font-weight:600;gap:8px;flex-wrap:wrap}
+#login{max-width:340px;margin:40px auto}
+[hidden]{display:none!important}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.nv{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit}
+.nv.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.nv svg,.pt svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dd{position:relative}
+.ddm{position:absolute;top:100%;left:0;margin-top:4px;background:var(--card);border:1px solid var(--br);border-radius:10px;padding:4px;z-index:5;min-width:210px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.ddm .nv{width:100%;border:0;background:none}
+.ddm .nv.on{color:var(--ac);background:var(--bg)}
+.badge{background:var(--bad);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;line-height:18px}
+.pt{display:flex;align-items:center;gap:8px;font-size:18px;margin:0 0 12px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--br);border-radius:10px;margin-top:8px;cursor:pointer}
+.li:hover{border-color:var(--ac)}
+.sm{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lb{padding:2px 0 4px}
+.tp{display:flex;align-items:center;gap:4px}.tp select{width:auto;flex:1;padding:9px 4px}
+.lab{font-size:12px;color:var(--mut);margin-bottom:3px}
+label.ck{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx);margin:0;padding:4px 0}
+label.ck input{width:auto}
+#einv{max-height:210px;overflow:auto;border:1px solid var(--br);border-radius:8px;padding:4px 10px}
+code{font-size:13px;background:var(--bg);padding:1px 6px;border-radius:6px}
+.nv{position:relative}
+input,select{font-size:16px}
+input.err,select.err{border-color:var(--bad)}
+.note{border:1px solid var(--ok);border-radius:10px;padding:10px 12px;margin-bottom:12px;background:var(--bg);font-size:14px}
+.note div{margin-top:4px}
+#toast{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:calc(100% - 16px);max-width:520px;z-index:50;background:var(--ac);color:var(--acx);padding:12px 14px;border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.3);cursor:pointer;font-weight:600}
+@media (max-width:700px){
+  body{font-size:16px}
+  main{padding:10px 10px calc(92px + env(safe-area-inset-bottom))}
+  h1{font-size:18px}
+  .top{gap:4px}
+  .card{padding:12px;border-radius:12px}
+  .grid{grid-template-columns:1fr 1fr;gap:8px}
+  button.b,button.p,.tab{min-height:42px}
+  button.l{padding:8px 6px}
+  .tw{overflow:visible}
+  table,tbody,tr,td{display:block;width:100%}
+  tr.hd{display:none}
+  tr{border:1px solid var(--br);border-radius:10px;margin:0 0 8px;padding:6px 10px;background:var(--card)}
+  td,th{border:0;padding:4px 0;white-space:normal}
+  td{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}
+  td[data-l]::before{content:attr(data-l);color:var(--mut);font-size:12px;text-align:left;flex:none}
+  td:empty{display:none}
+  td.full{display:block;text-align:left}
+  td.st:not([data-l]){justify-content:flex-end;flex-wrap:wrap}
+  td.st:not([data-l]) button{padding:8px 10px}
+  .lb{padding:0}
+  .ev{flex-wrap:wrap}
+  .ev>div:last-child{width:100%}
+  .li{padding:12px}
+  .nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;background:var(--card);border-top:1px solid var(--br);display:flex;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .nv{flex:1;flex-direction:column;gap:2px;padding:6px 2px;border:0;background:none;font-size:10.5px;line-height:1.15;text-align:center;border-radius:8px;min-width:0;justify-content:center}
+  .nv span:not(.badge){word-break:break-word}
+  .nv.on{background:var(--ac);color:var(--acx)}
+  .dd{flex:1;display:flex;position:static}
+  .dd>.nv{width:100%}
+  .ddm{position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));top:auto;margin:0}
+  .ddm .nv{flex-direction:row;font-size:15px;padding:14px;justify-content:flex-start;gap:10px}
+  .badge{position:absolute;top:0;right:6px}
+  #login{margin:16px auto}
+}
+.note.warn{border-color:var(--bad)}
+.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.pager button{min-width:38px;padding:7px 10px;border:1px solid var(--br);background:var(--card);color:var(--tx);border-radius:8px;cursor:pointer;font:inherit}
+.pager button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager span{align-self:center;color:var(--mut)}
+textarea{width:100%;padding:9px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:16px;resize:vertical}
+.cmt{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:2px}
+</style>
+</head>
+<body>
+<main>
+<section id="login" class="card" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center"><h1>🎫 Iticketcontrol</h1><span class="lg"><button class="l" data-lg="az">AZ</button><button class="l" data-lg="ru">RU</button></span></div>
+  <p class="mut" id="lt"></p>
+  <div id="rf1" hidden><label data-i="first"></label><input id="lfn" autocomplete="given-name"><label style="margin-top:10px" data-i="last"></label><input id="lln" autocomplete="family-name"></div>
+  <label style="margin-top:10px" id="llab"></label><input id="ln" autocomplete="username">
+  <label style="margin-top:10px" data-i="pw"></label><input id="lp" type="password" autocomplete="current-password">
+  <div id="rp2" hidden><label style="margin-top:10px" data-i="pw2"></label><input id="lp2" type="password" autocomplete="new-password"></div>
+  <div id="lm" style="margin-top:8px"></div>
+  <button class="b" id="lb"></button><br>
+  <button class="l" id="lsw" style="margin-top:12px"></button>
+</section>
+
+<div id="app" hidden>
+  <div class="top"><h1>🎫 Iticketcontrol</h1><span><span class="lg"><button class="l" data-lg="az">AZ</button><button class="l" data-lg="ru">RU</button></span> <button class="l" id="bell"></button> <span id="who" class="mut"></span> <button class="l" id="out" data-i="logout"></button></span></div>
+  <nav class="nav" id="nav"></nav>
+  <h2 class="pt" id="pt"></h2>
+
+  <section id="pg-y" hidden>
+    <div class="card"><div class="grid" style="max-width:640px;align-items:end"><div><label id="yql"></label><input id="yq"></div><div><label class="ck" style="margin-top:20px"><input type="checkbox" id="yu" checked> <span data-i="onlyUnpaid"></span></label></div></div></div>
+    <div id="yrep"></div><div id="ypg" class="pager"></div>
+  </section>
+
+  <section id="pg-p" hidden>
+    <div class="card" id="offcard" hidden><h2 id="offh"></h2><div id="offers"></div></div>
+    <div class="note" id="omsg" hidden></div>
+    <div class="card">
+      <div class="grid" style="max-width:420px;align-items:end"><div><label data-i="filterDate"></label><input id="wd" type="date"></div><div><button class="l" id="wdclr" data-i="clearDate"></button></div></div>
+      <p class="mut" style="margin:12px 0 6px" data-i="allEv"></p>
+      <div id="elist"></div><div id="wpg" class="pager"></div>
+      <div id="wsel" hidden>
+        <div style="margin:10px 0 6px"><b id="wseln"></b></div>
+        <div class="grid" style="max-width:340px"><div><label data-i="tstart"></label><span class="tp" id="ws"></span></div><div><label data-i="tend"></label><span class="tp" id="wf"></span></div></div>
+        <button class="b" id="wsave"></button> <button class="b" id="wacc"></button> <button class="p" id="wdec" style="margin-left:6px"></button>
+      </div>
+      <div id="wmsg" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="pg-m" hidden>
+    <div class="card"><div id="scanbox"></div><div class="tabs" id="stabs"></div><div class="tw" id="mine"></div></div>
+  </section>
+
+  <section id="pg-v" hidden>
+    <div class="card">
+      <div class="grid" style="max-width:420px"><div><label data-i="newVenue"></label><input id="vn"></div></div>
+      <button class="b" id="vadd" data-i="add"></button><div id="vmsg" class="bad" style="margin-top:8px"></div><div class="tw" id="vlist" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="pg-e" hidden>
+    <div class="card"><h2 id="ah"></h2>
+      <div class="grid">
+        <div><label data-i="evName"></label><input id="en"></div>
+        <div><label data-i="venue"></label><select id="ev"></select></div>
+        <div><label data-i="date"></label><input id="ed" type="date"></div>
+        <div><label data-i="start"></label><span class="tp" id="es"></span></div>
+        <div><label data-i="end"></label><span class="tp" id="ef"></span></div>
+        <div><label data-i="needed"></label><input id="ec" type="number" min="1" value="10"></div>
+      </div>
+      <div style="margin-top:12px"><div class="lab" data-i="cmT"></div><textarea id="ecm" rows="2" maxlength="1000"></textarea></div>
+      <div style="margin-top:12px"><div class="lab" data-i="modeT"></div>
+        <label class="ck"><input type="radio" name="emode" value="offer" checked> <span data-i="mOffer"></span></label>
+        <label class="ck"><input type="radio" name="emode" value="open"> <span data-i="mOpen"></span></label></div>
+      <div id="einvw" style="margin-top:10px"><div class="lab"><span data-i="invT"></span> <button class="l" id="invall" type="button" data-i="invAll"></button> <b id="invcnt"></b></div><div id="einv"></div></div>
+      <div style="margin-top:14px"><div class="lab" data-i="scanT"></div>
+        <div class="grid" style="max-width:520px"><div><label data-i="scanBase"></label><input id="escb"></div><div><label data-i="scanPass"></label><input id="escp"></div></div>
+        <p class="mut" style="margin:6px 0 0;font-size:13px" data-i="scanHint"></p></div>
+      <div id="eaccw" hidden style="margin-top:14px"><div class="lab" data-i="accT"></div><div id="eacc"></div></div>
+      <button class="b" id="esave" data-i="save"></button> <button class="l" id="ecancel" data-i="cancel" hidden></button>
+      <div id="emsg" class="bad" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="grid"><div><label data-i="evByName"></label><input id="fen"></div><div><label data-i="venue"></label><select id="fev"></select></div><div><label data-i="dfrom"></label><input id="ff" type="date"></div><div><label data-i="dto"></label><input id="ft" type="date"></div></div>
+      <button class="l" id="fclear" data-i="clear"></button>
+      <div class="tw" id="evs"></div><div id="evpg" class="pager"></div>
+    </div>
+    <div class="card" id="addcard" hidden><h2 id="addh"></h2>
+      <div class="grid" style="max-width:700px;align-items:end"><div><label data-i="worker"></label><select id="addu"></select></div><div><label data-i="start"></label><span class="tp" id="adds"></span></div><div><label data-i="end"></label><span class="tp" id="addf"></span></div></div>
+      <button class="b" id="addgo" data-i="addBtn"></button><div id="addmsg" class="bad" style="margin-top:8px"></div>
+      <div style="margin-top:14px;border-top:1px solid var(--br);padding-top:12px"><div class="lab" data-i="guestH"></div><div class="grid" style="max-width:520px;align-items:end"><div><label data-i="guestName"></label><input id="addg" list="gnames" maxlength="60"></div><div><button class="b" id="addgg" style="margin:0" data-i="addGuest"></button></div></div><datalist id="gnames"></datalist></div>
+    </div>
+  </section>
+
+  <section id="pg-u" hidden>
+    <div class="card"><h2 data-i="newUser"></h2>
+      <div class="grid"><div><label data-i="first"></label><input id="nuf"></div><div><label data-i="last"></label><input id="nul"></div><div><label data-i="phone"></label><input id="nup" inputmode="tel"></div><div><label data-i="pw"></label><input id="nupw" type="password" autocomplete="new-password"></div><div><label data-i="roleT"></label><select id="nur"></select></div></div>
+      <button class="b" id="nugo" data-i="createUser"></button><div id="numsg" class="bad" style="margin-top:8px"></div>
+    </div>
+    <div class="card"><div class="tw" id="usr"></div></div>
+  </section>
+
+  <section id="pg-r" hidden>
+    <div class="card" id="sc" hidden><h2 data-i="editShift"></h2>
+      <div class="grid"><div><label data-i="worker"></label><input id="sn" disabled></div><div><label data-i="cEvent"></label><select id="se"></select></div><div><label data-i="date"></label><input id="sd" type="date"></div><div><label data-i="start"></label><span class="tp" id="ss"></span></div><div><label data-i="end"></label><span class="tp" id="sf"></span></div></div>
+      <button class="b" id="ssave" data-i="save"></button> <button class="l" id="scancel" data-i="cancel"></button><div id="smsg" class="bad" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <div class="grid"><div><label data-i="rWorker"></label><input id="rw"></div><div><label data-i="cEvent"></label><select id="rev"></select></div><div><label data-i="venue"></label><select id="rv"></select></div><div><label data-i="dfrom"></label><input id="rf" type="date"></div><div><label data-i="dto"></label><input id="rt" type="date"></div><div><label data-i="cStatus"></label><select id="rst"></select></div></div>
+      <button class="l" id="rclear" data-i="clear"></button>
+      <p><a id="csv" href="#" data-i="csv"></a></p>
+      <p class="mut" id="rsum"></p>
+    </div>
+    <div id="r1b" hidden><div id="rep1"></div></div>
+    <div id="r2b" hidden><div id="rep2"></div></div>
+  </section>
+</div>
+</main>
+<div id="toast" hidden></div>
+<script>
+const L={
+az:{title:"Tədbir növbələri",login:"Daxil olun",regT:"Qeydiyyat (yalnız işçilər üçün)",name:"Ad Soyad",pw:"Parol",btnLogin:"Daxil ol",btnReg:"Qeydiyyatdan keç",toReg:"Hesabım yoxdur, qeydiyyatdan keç",toLogin:"Hesabım var, daxil ol",regSent:"Qeydiyyat göndərildi. Admin təsdiqləyəndən sonra daxil ola bilərsiniz.",logout:"Çıxış",tabW:"İşçi səhifəsi",tabA:"Admin",reports:"Hesabatlar",byEvents:"Tədbirlər üzrə",byUsers:"İstifadəçilər üzrə",extra:"+{h} əlavə",extraN:"+{h} əlavə ({n} işçi)",shiftsN:"{n} növbə",workersN:"{n} işçi",unpaidH:"ödənilməyib: {h}",first:"Ad",last:"Soyad",phone:"Mobil nömrə",pw2:"Parolun təsdiqi",loginId:"Mobil nömrə (admin üçün: admin)",modeT:"Tədbirin növü",mOffer:"Seçilmiş işçilərə təklif",mOpen:"Ümumi (işçilər müraciət göndərir)",invT:"Təklif ediləcək işçilər",invAll:"Lazım olan sayda avtomatik seç / təmizlə",noApproved:"Təsdiqlənmiş işçi yoxdur.",scanT:"Skanerlər üçün giriş (istəyə bağlı)",scanBase:"İstifadəçi adı (əsas hissə)",scanPass:"Skaner parolu",scanHint:"Qəbul edən hər işçiyə qəbul sırası ilə əsas-1, əsas-2 … şəklində giriş verilir.",kOffer:"Təklif",kOpen:"Ümumi",kApply:"Müraciət",typeCol:"Növ",offeredYou:"Sizə təklif olunub",applyBtn:"Müraciət göndər",applied:"Müraciət göndərildi ✓",accBtn:"Qəbul et",decBtn:"Rədd et",cancelReq:"Geri götür",rPending:"Müraciət gözləyir",rRejected:"Rədd edilib",rAccepted:"Qəbul edilib",rDeclined:"Siz rədd etmisiniz",reqsBtn:"Təkliflər / müraciətlər",sOffered:"Təklif göndərilib",sAccepted:"Qəbul edib",sDeclined:"Rədd edib",sPending:"Gözləyir",sScan:"Skaner",confDecline:"Təklifi rədd etmək istəyirsiniz?",phoneCol:"Mobil nömrə",noReqs:"Hələ təklif və ya müraciət yoxdur.",pushNA:"Bu cihazda bildiriş dəstəklənmir. iPhone-da əvvəlcə Safari-də “Paylaş → Ana ekrana əlavə et” edib proqramı oradan açın.",pushDenied:"Bildiriş icazəsi verilmədi. Brauzer ayarlarından icazə verin.",bellOn:"Bildirişlər aktivdir (söndürmək üçün toxunun)",bellOff:"Bildirişləri aktiv et",newOffers:"Yeni təklif: {n}",newApps:"Yeni müraciət: {n}",released:"ümumiyə açılıb",scanBox:"Skaner girişləriniz",myOffers:"Mənə təkliflər",chTime:"Vaxtı dəyiş",cancelBtn:"Ləğv et",revoke:"Geri al",confRevoke:"Bu işçidən təklif geri alınsın? İşçiyə xəbərdarlıq göndəriləcək, növbəsi ləğv olunacaq.",sCancelled:"İşçi ləğv edib",sRevoked:"Geri alınıb",rCancelled:"Siz ləğv etmisiniz",rRevoked:"Admin təklifi geri aldı",accT:"Qəbul edən işçilər (geri almaq üçün)",revoked:"Təklif geri alındı: {n}",cancelled:"İşçi təklifi ləğv etdi: {n}",filterDate:"Tarix üzrə süz (boş = hamısı)",clearDate:"Hamısını göstər",allEv:"Gələcək tədbirlər",newUser:"Yeni istifadəçi",roleT:"Rol",roleWorker:"İşçi",roleAdmin:"Admin",createUser:"İstifadəçi yarat",userCreated:"İstifadəçi yaradıldı ✓",addBtn:"Tədbirə əlavə et",addH:"Tədbirə işçi əlavə et",pickWorker:"— işçi seçin —",sAdded:"Admin əlavə edib",rAdded:"Admin sizi əlavə edib",confRdel:"Bu qeyd silinsin? İşçiyə bildiriş gedəcək.",invCount:"Seçilib: {n} / {m}",invLocked:"qəbul edib",e_too_many:"Seçilən işçi sayı lazım olan işçi sayından çoxdur.",e_self:"Öz hesabınızı silə bilməzsiniz.",pay:"Ödənişlər",payByWorker:"İşçilər üzrə",payByEvent:"Tədbir üzrə",myPage:"Mənim səhifəm",onlyUnpaid:"Yalnız ödənilməyənlər",payAllEv:"Bütün işçilərə ödənildi",unpayAllEv:"Ödənişləri geri al",confPayEv:"Bu tədbirin bütün işçiləri ödənilmiş kimi qeyd olunsun?",confUnpayEv:"Bu tədbirin bütün ödəniş qeydləri ləğv edilsin?",paidN:"ödənilib: {h}",t_unpaid:"Ödənilməyən",guestH:"Sistemdə olmayan işçi (istənilən ad)",guestName:"Ad",addGuest:"Adı ilə əlavə et",kGuest:"Qonaq",guestPh:"sistemdə yoxdur",cmT:"Komment (işçilərə görünür)",noUnpaid:"Ödənilməyən yoxdur ✓",
+choose:"Növbə seç",date:"Tarix",evOnDate:"Bu tarixdəki tədbirlər",noEv:"Bu tarixdə tədbir yoxdur.",pick:"Seç",picked:"Seçilib",tstart:"Başlama saatı",tend:"Bitmə saatı",signup:"Növbəni yaz",saved:"Yazıldı ✓",pickFirst:"Əvvəlcə tədbir seçin.",ppl:"işçi",
+mine:"Mənim növbələrim",t_all:"Hamısı",t_edited:"Dəyişdirilmiş",t_deleted:"Silinmiş",t_paid:"Ödənilmiş",noShifts:"Burada növbə yoxdur.",cEvent:"Tədbir",venue:"Məkan",cTime:"Saat",cDur:"Müddət",cStatus:"Status",total:"Cəmi",paidH:"ödənilib",
+editedBy:"Admin dəyişib",paid:"Ödənilib",delAdmin:"Admin silib",delSelf:"Siz silmisiniz",delWorker:"İşçi silib",del:"Sil",confDel:"Bu növbəni ləğv etmək istəyirsiniz? Admin bu dəyişikliyi görəcək.",
+users:"İstifadəçilər",pending:"təsdiq gözləyən",approved:"Təsdiqlənib",awaiting:"Təsdiq gözləyir",chPw:"Parolu dəyiş",approve:"Təsdiqlə",reject:"Rədd et",noUsers:"Hələ işçi yoxdur.",confUser:"Bu işçinin hesabı silinsin? Keçmiş növbələri hesabatda qalacaq.",pwPrompt:"Yeni parol (ən azı 6 simvol):",pwDone:"Parol dəyişdirildi.",
+venues:"Məkanlar",newVenue:"Yeni məkan",add:"Əlavə et",noVenues:"Hələ məkan yoxdur. Yuxarıdan əlavə edin.",confVenue:"Bu məkan siyahıdan silinsin?",
+newEv:"Yeni tədbir",editEv:"Tədbirə düzəliş",evName:"Tədbirin adı",choose2:"— seçin —",start:"Başlama",end:"Bitmə",needed:"Lazım olan işçi sayı",save:"Yadda saxla",cancel:"Ləğv et",pickVenue:"Məkan seçin.",
+events:"Tədbirlər",workers:"İşçi (yazılan / lazım)",workHours:"İşçi saatı",edit:"Düzəliş",past:"keçib",evTotal:"Cəmi ({n} tədbir)",confEvDel:"Əminsiniz? İşçilərin bu tədbirdəki növbələri “admin silib” kimi qalacaq.",evByName:"Tədbir (ad üzrə)",dfrom:"Tarixdən",dto:"Tarixədək",all:"Hamısı",clear:"Süzgəcləri təmizlə",nothing:"Heç nə tapılmadı.",noEvents:"Hələ tədbir yoxdur.",
+report:"İşçilər üzrə hesabat",rWorker:"İşçi (ad üzrə axtarış)",sUnpaid:"Ödənilməyib",sPaid:"Ödənilib",sEdited:"Dəyişdirilib",sDeleted:"Silinib",csv:"Excel üçün yüklə (CSV)",found:"Tapıldı: {n} növbə, cəmi {h}",wTotal:"Cəmi: {h}",cStart:"Başlama",cEnd:"Bitmə",payBtn:"Ödənişi qeyd et",unpayBtn:"Ödənişi ləğv et",restore:"Bərpa et",payAll:"Hamısını ödənilmiş et",confShift:"Bu növbə yalnız bu işçinin hesabatında “silinib” kimi qeyd olunacaq. Tədbirin özü qalacaq. Davam edək?",confPayAll:"Bu işçinin göstərilən növbələri ödənilmiş kimi qeyd olunsun?",editShift:"Növbəyə düzəliş",worker:"İşçi",h:"saat",min:"dəq",
+e_login_bad:"Ad və ya parol səhvdir.",e_not_approved:"Hesabınız hələ admin tərəfindən təsdiqlənməyib.",e_many:"Çox cəhd oldu. 10 dəqiqə sonra yenidən yoxlayın.",e_reg_invalid:"Ad ən azı 2, parol ən azı 6 simvol olmalıdır.",e_name_taken:"Bu ad artıq var.",e_forbidden:"İcazə yoxdur.",e_not_found:"Tapılmadı.",e_invalid:"Məlumatlar düzgün deyil.",e_need_login:"Daxil olun.",e_clash:"Bu vaxtda artıq başqa növbə var.",e_venue_name:"Məkanın adını yazın.",e_venue_dup:"Bu məkan artıq var.",e_venue_used:"Bu məkanda tədbir var, silmək olmaz.",e_event_past:"Bu tədbirin vaxtı keçib.",e_shift_past:"Keçmiş vaxta növbə yazmaq olmaz.",e_date_mismatch:"Növbənin tarixi tədbirin tarixi ilə eyni olmalıdır.",e_pw_short:"Parol ən azı 6 simvol olmalıdır.",e_locked:"Bu növbəni dəyişmək olmaz.",e_server:"Xəta baş verdi.",e_reg_names:"Ad və soyad ən azı 2 simvol olmalıdır.",e_reg_phone:"Mobil nömrə düzgün deyil.",e_pw_mismatch:"Parollar eyni deyil.",e_reg_required:"Bütün xanaları doldurun.",e_phone_taken:"Bu nömrə ilə artıq qeydiyyat var.",e_req_exists:"Bu tədbir üçün artıq müraciətiniz var.",e_no_invitees:"Ən azı bir işçi seçin.",e_scan_invalid:"Skaner adı (2–40 simvol: hərf, rəqəm, . _ -) və parol (ən azı 4) düzgün yazılmalıdır."},
+ru:{title:"Смены на мероприятиях",login:"Вход",regT:"Регистрация (для работников)",name:"Имя и фамилия",pw:"Пароль",btnLogin:"Войти",btnReg:"Зарегистрироваться",toReg:"Нет аккаунта? Зарегистрироваться",toLogin:"Уже есть аккаунт? Войти",regSent:"Заявка отправлена. Вы сможете войти после подтверждения администратором.",logout:"Выход",tabW:"Страница работника",tabA:"Админ",reports:"Отчёты",byEvents:"По мероприятиям",byUsers:"По пользователям",extra:"+{h} доп.",extraN:"+{h} доп. ({n} чел.)",shiftsN:"смен: {n}",workersN:"чел.: {n}",unpaidH:"не оплачено: {h}",first:"Имя",last:"Фамилия",phone:"Мобильный номер",pw2:"Подтверждение пароля",loginId:"Мобильный номер (для админа: admin)",modeT:"Тип мероприятия",mOffer:"Предложить выбранным работникам",mOpen:"Общее (работники подают заявки)",invT:"Кому предложить",invAll:"Выбрать нужное число автоматически / снять",noApproved:"Нет подтверждённых работников.",scanT:"Доступ для сканеров (необязательно)",scanBase:"Имя пользователя (основа)",scanPass:"Пароль сканера",scanHint:"Каждому принявшему работнику выдаётся логин вида основа-1, основа-2 … в порядке принятия.",kOffer:"Предложение",kOpen:"Общее",kApply:"Заявка",typeCol:"Тип",offeredYou:"Предложено вам",applyBtn:"Отправить заявку",applied:"Заявка отправлена ✓",accBtn:"Принять",decBtn:"Отклонить",cancelReq:"Отозвать",rPending:"Заявка ожидает",rRejected:"Отклонено",rAccepted:"Принято",rDeclined:"Вы отклонили",reqsBtn:"Предложения / заявки",sOffered:"Предложение отправлено",sAccepted:"Принял(а)",sDeclined:"Отклонил(а)",sPending:"Ожидает",sScan:"Сканер",confDecline:"Отклонить предложение?",phoneCol:"Мобильный номер",noReqs:"Предложений и заявок пока нет.",pushNA:"Уведомления на этом устройстве не поддерживаются. На iPhone сначала в Safari выберите «Поделиться → На экран “Домой”» и откройте приложение оттуда.",pushDenied:"Разрешение на уведомления не выдано. Разрешите их в настройках браузера.",bellOn:"Уведомления включены (нажмите, чтобы выключить)",bellOff:"Включить уведомления",newOffers:"Новых предложений: {n}",newApps:"Новых заявок: {n}",released:"открыто для всех",scanBox:"Ваши доступы к сканеру",myOffers:"Мне предложено",chTime:"Изменить время",cancelBtn:"Отменить",revoke:"Отозвать",confRevoke:"Отозвать предложение у работника? Ему придёт предупреждение, смена будет отменена.",sCancelled:"Отменил(а) работник",sRevoked:"Отозвано",rCancelled:"Вы отменили",rRevoked:"Админ отозвал предложение",accT:"Принявшие работники (можно отозвать)",revoked:"Предложение отозвано: {n}",cancelled:"Работник отменил: {n}",filterDate:"Фильтр по дате (пусто = все)",clearDate:"Показать все",allEv:"Предстоящие мероприятия",newUser:"Новый пользователь",roleT:"Роль",roleWorker:"Работник",roleAdmin:"Админ",createUser:"Создать пользователя",userCreated:"Пользователь создан ✓",addBtn:"Добавить на мероприятие",addH:"Добавить работника на мероприятие",pickWorker:"— выберите работника —",sAdded:"Добавлен админом",rAdded:"Вас добавил админ",confRdel:"Удалить эту запись? Работнику придёт уведомление.",invCount:"Выбрано: {n} / {m}",invLocked:"принял(а)",e_too_many:"Выбрано больше работников, чем нужно.",e_self:"Нельзя удалить собственный аккаунт.",pay:"Платежи",payByWorker:"По работникам",payByEvent:"По мероприятиям",myPage:"Моя страница",onlyUnpaid:"Только неоплаченные",payAllEv:"Оплатить всем работникам",unpayAllEv:"Снять все оплаты",confPayEv:"Отметить всех работников этого мероприятия как оплаченных?",confUnpayEv:"Снять все отметки об оплате этого мероприятия?",paidN:"оплачено: {h}",t_unpaid:"Неоплаченные",guestH:"Работник не из системы (любое имя)",guestName:"Имя",addGuest:"Добавить по имени",kGuest:"Гость",guestPh:"нет в системе",cmT:"Комментарий (виден работникам)",noUnpaid:"Неоплаченных нет ✓",
+choose:"Выбор смены",date:"Дата",evOnDate:"Мероприятия на эту дату",noEv:"На эту дату мероприятий нет.",pick:"Выбрать",picked:"Выбрано",tstart:"Время начала",tend:"Время окончания",signup:"Записаться на смену",saved:"Вы записаны ✓",pickFirst:"Сначала выберите мероприятие.",ppl:"чел.",
+mine:"Мои смены",t_all:"Все",t_edited:"Изменённые",t_deleted:"Удалённые",t_paid:"Оплаченные",noShifts:"Здесь смен нет.",cEvent:"Мероприятие",venue:"Место",cTime:"Время",cDur:"Длительность",cStatus:"Статус",total:"Итого",paidH:"оплачено",
+editedBy:"Изменено админом",paid:"Оплачено",delAdmin:"Удалено админом",delSelf:"Удалено вами",delWorker:"Удалено работником",del:"Удалить",confDel:"Отменить эту смену? Администратор увидит это изменение.",
+users:"Пользователи",pending:"ожидают подтверждения",approved:"Подтверждён",awaiting:"Ожидает подтверждения",chPw:"Сменить пароль",approve:"Подтвердить",reject:"Отклонить",noUsers:"Работников пока нет.",confUser:"Удалить аккаунт работника? Его прошлые смены останутся в отчёте.",pwPrompt:"Новый пароль (не менее 6 символов):",pwDone:"Пароль изменён.",
+venues:"Места проведения",newVenue:"Новое место",add:"Добавить",noVenues:"Мест пока нет. Добавьте выше.",confVenue:"Удалить это место из списка?",
+newEv:"Новое мероприятие",editEv:"Редактирование мероприятия",evName:"Название мероприятия",choose2:"— выберите —",start:"Начало",end:"Окончание",needed:"Нужно работников",save:"Сохранить",cancel:"Отмена",pickVenue:"Выберите место.",
+events:"Мероприятия",workers:"Работники (записано / нужно)",workHours:"Часы работников",edit:"Изменить",past:"прошло",evTotal:"Итого (мероприятий: {n})",confEvDel:"Вы уверены? Смены работников на этом мероприятии останутся с пометкой «удалено админом».",evByName:"Мероприятие (по названию)",dfrom:"С даты",dto:"По дату",all:"Все",clear:"Сбросить фильтры",nothing:"Ничего не найдено.",noEvents:"Мероприятий пока нет.",
+report:"Отчёт по работникам",rWorker:"Работник (поиск по имени)",sUnpaid:"Не оплачено",sPaid:"Оплачено",sEdited:"Изменено",sDeleted:"Удалено",csv:"Скачать для Excel (CSV)",found:"Найдено смен: {n}, всего {h}",wTotal:"Итого: {h}",cStart:"Начало",cEnd:"Конец",payBtn:"Отметить оплату",unpayBtn:"Снять оплату",restore:"Восстановить",payAll:"Отметить всё оплаченным",confShift:"Смена будет помечена как «удалена» только у этого работника. Само мероприятие останется. Продолжить?",confPayAll:"Отметить показанные смены этого работника как оплаченные?",editShift:"Редактирование смены",worker:"Работник",h:"ч",min:"мин",
+e_login_bad:"Неверное имя или пароль.",e_not_approved:"Ваш аккаунт ещё не подтверждён администратором.",e_many:"Слишком много попыток. Повторите через 10 минут.",e_reg_invalid:"Имя — не менее 2 символов, пароль — не менее 6.",e_name_taken:"Такое имя уже есть.",e_forbidden:"Нет доступа.",e_not_found:"Не найдено.",e_invalid:"Некорректные данные.",e_need_login:"Войдите в систему.",e_clash:"В это время уже есть другая смена.",e_venue_name:"Введите название места.",e_venue_dup:"Такое место уже есть.",e_venue_used:"В этом месте есть мероприятия, удалить нельзя.",e_event_past:"Время этого мероприятия уже прошло.",e_shift_past:"Нельзя записаться на прошедшее время.",e_date_mismatch:"Дата смены должна совпадать с датой мероприятия.",e_pw_short:"Пароль — не менее 6 символов.",e_locked:"Эту смену изменить нельзя.",e_server:"Произошла ошибка.",e_reg_names:"Имя и фамилия — не менее 2 символов.",e_reg_phone:"Неверный номер телефона.",e_pw_mismatch:"Пароли не совпадают.",e_reg_required:"Заполните все поля.",e_phone_taken:"Этот номер уже зарегистрирован.",e_req_exists:"У вас уже есть заявка на это мероприятие.",e_no_invitees:"Выберите хотя бы одного работника.",e_scan_invalid:"Укажите корректные имя сканера (2–40 символов: буквы, цифры, . _ -) и пароль (от 4 символов)."}
+};
+let lang="az";try{lang=localStorage.getItem("lang")||"az";if(!L[lang])lang="az"}catch(e){}
+const t=(k,p)=>{let s=(L[lang]&&L[lang][k])||L.az[k]||k;if(p)for(const q in p)s=s.replace("{"+q+"}",p[q]);return s};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sv=e=>{if(e&&e.scrollIntoView)e.scrollIntoView()};
+const ICONS={pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+chart:'<path d="M3 3v18h18"/><path d="M7 16v-5M12 16V7M17 16v-3"/>',
+plus:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/>',
+list:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+down:'<path d="m6 9 6 6 6-6"/>',
+wallet:'<rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+const PAGES={v:["pin","venues"],e:["cal","events"],u:["users","users"],r1:["cal","byEvents"],r2:["user","byUsers"],p:["plus","choose"],m:["list","mine"],y1:["wallet","payByWorker"],y2:["wallet","payByEvent"]};
+let me=null,D={now:null,venues:[],events:[],shifts:[],reqs:[],counts:{}},editId=null,editShift=null,reg=false,timer=null,selEv=null,mtab="all",cur="e",ddOpen=null,pendingN=0,pendingR=0,offerN=0,pg={e:1,w:1,y:1},addEv=null,openR={},openE={},invSel=new Set();
+
+// 24 saatlıq vaxt seçici: cihazın 12/24 saat ayarından asılı deyil; .value ilə işləyir
+function mkTp(id){
+  const el=$(id),o=n=>`<option value="">--</option>`+Array.from({length:n},(_,i)=>`<option>${String(i).padStart(2,"0")}</option>`).join("");
+  el.innerHTML=`<select>${o(24)}</select><b>:</b><select>${o(60)}</select>`;
+  const [h,m]=el.querySelectorAll("select");
+  Object.defineProperty(el,"value",{get(){return h.value&&m.value?h.value+":"+m.value:""},set(v){const p=String(v||"").split(":");h.value=p[0]||"";m.value=p[1]||""}});
+}
+["es","ef","ws","wf","ss","sf","adds","addf"].forEach(mkTp);
+
+async function api(method,url,body){
+  const r=await fetch(url,{method,headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&me&&j.error==="need_login"){location.reload()}
+  if(!r.ok)throw new Error(t("e_"+j.error)===("e_"+j.error)?t("e_server"):t("e_"+j.error));
+  return j;
+}
+const tm=v=>+v.slice(0,2)*60+ +v.slice(3);
+const mins=s=>{const d=tm(s.end)-tm(s.start);return d<=0?d+1440:d};
+const dur=m=>m>0&&m<60?m+" "+t("min"):Math.floor(m/60)+" "+t("h")+(m%60?" "+m%60+" "+t("min"):"");
+const fd=d=>d?d.split("-").reverse().join("."):"";
+const fp=p=>p?"+"+p:"";
+const cmp=(a,b)=>(a.date+a.start).localeCompare(b.date+b.start);
+const evName=id=>(D.events.find(e=>e.id===id)||{name:"—"}).name;
+const venName=id=>(D.venues.find(v=>v.id===id)||{name:"—"}).name;
+const evVen=id=>{const e=D.events.find(x=>x.id===id);return e?venName(e.venueId):"—"};
+function extraOf(s){
+  const e=D.events.find(x=>x.id===s.eventId);if(!e||s.deleted)return 0;
+  const es=tm(e.start),ee=es+mins(e);let ss=tm(s.start);
+  if(ss<es&&ee>1440&&ss<=ee-1440)ss+=1440;
+  const se=ss+mins(s);return mins(s)-Math.max(0,Math.min(se,ee)-Math.max(ss,es));
+}
+const durX=s=>{const x=extraOf(s);return dur(mins(s))+(x>0?` <span class="ok">${t("extra",{h:dur(x)})}</span>`:"")};
+const ACT=["accepted","approved","added"],PG=7;
+function pager(key,total,per=PG){
+  const pages=Math.max(1,Math.ceil(total/per));if(pg[key]>pages)pg[key]=pages;if(pages<2)return"";
+  const c=pg[key],set=pages<=9?new Set(Array.from({length:pages},(_,i)=>i+1)):new Set([1,pages,c-1,c,c+1]);
+  let h=`<button data-pg="${key}:${Math.max(1,c-1)}"${c===1?" disabled":""}>‹</button>`,prev=0;
+  [...set].filter(n=>n>=1&&n<=pages).sort((a,b)=>a-b).forEach(n=>{if(n-prev>1)h+="<span>…</span>";h+=`<button class="${n===c?"on":""}" data-pg="${key}:${n}">${n}</button>`;prev=n});
+  return h+`<button data-pg="${key}:${Math.min(pages,c+1)}"${c===pages?" disabled":""}>›</button>`;
+}
+const opts=(list,first)=>`<option value="">${first}</option>`+list.map(o=>`<option value="${esc(o[0])}">${esc(o[1])}</option>`).join("");
+function setSel(id,html){const s=$(id),c=s.value;s.innerHTML=html;if([...s.options].some(o=>o.value===c))s.value=c}
+const bd=(s,adm)=>s.deleted?`<span class="bad">${t(s.deleted==="admin"?"delAdmin":adm?"delWorker":"delSelf")}</span>`:(s.edited?`<span class="mut">${t("editedBy")}</span> `:"")+(s.paid?`<span class="ok">${t("paid")}</span>`:"");
+const emode=()=>document.querySelector("input[name=emode]:checked").value;
+const scanTxt=s=>s?`<code>${esc(s.user)} / ${esc(s.pass)}</code>`:"";
+const cx=q=>{const sh=D.shifts.find(x=>x.reqId===q.id&&!x.deleted);return sh&&!sh.edited&&!sh.paid?` <button class="l d" data-rm="${sh.id}">${t("cancelBtn")}</button>`:""};
+const scx=q=>{const sh=q&&ACT.includes(q.status)&&D.shifts.find(x=>x.reqId===q.id&&!x.deleted);return sh&&sh.scan?`<div>${t("sScan")}: ${scanTxt(sh.scan)}</div>`:""};
+
+function setMode(r,keep){reg=r;$("rf1").hidden=!r;$("rp2").hidden=!r;$("llab").textContent=t(r?"phone":"loginId");$("lt").textContent=t(r?"regT":"login");$("lb").textContent=t(r?"btnReg":"btnLogin");$("lsw").textContent=t(r?"toLogin":"toReg");if(!keep)$("lm").textContent=""}
+const ahSet=()=>{$("ah").textContent=t(editId?"editEv":"newEv")};
+function setTitle(){const x=PAGES[cur];$("pt").innerHTML=ic(x[0])+"<span>"+esc((cur==="r1"||cur==="r2"?t("reports")+": ":cur==="y1"||cur==="y2"?t("pay")+": ":"")+t(x[1]))+"</span>"}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll(".lg button").forEach(b=>b.classList.toggle("on",b.dataset.lg===lang));
+  setMode(reg,true);ahSet();if(me){setTitle();render();setBell(bellState)}
+}
+function showLogin(){$("login").hidden=false;$("app").hidden=true}
+$("lsw").onclick=()=>setMode(!reg);
+$("lb").onclick=async()=>{
+  const body=reg?{first:$("lfn").value,last:$("lln").value,phone:$("ln").value,password:$("lp").value,password2:$("lp2").value}:{login:$("ln").value,password:$("lp").value};
+  const need=reg?["lfn","lln","ln","lp","lp2"]:["ln","lp"];
+  ["lfn","lln","ln","lp","lp2"].forEach(i=>$(i).classList.remove("err"));
+  const miss=need.filter(i=>!$(i).value.trim());
+  if(miss.length){miss.forEach(i=>$(i).classList.add("err"));$("lm").className="bad";$("lm").textContent=t("e_reg_required");return}
+  try{const r=await api("POST",reg?"/api/register":"/api/login",body);$("lp").value="";$("lp2").value="";
+    if(r.pending){setMode(false);$("lm").className="ok";$("lm").textContent=t("regSent");return}
+    start()}
+  catch(e){$("lm").className="bad";$("lm").textContent=e.message}
+};
+["ln","lp","lp2","lfn","lln"].forEach(i=>{$(i).onkeydown=e=>{if(e.key==="Enter")$("lb").click()};$(i).addEventListener("input",()=>$(i).classList.remove("err"))});
+$("out").onclick=async()=>{try{if(swReg){const sb=await swReg.pushManager.getSubscription();if(sb)await api("POST","/api/push/unsubscribe",{endpoint:sb.endpoint})}}catch(e){}await api("POST","/api/logout");location.reload()};
+
+function buildNav(){
+  const pi=[["p","plus","choose"],["m","list","mine"]];
+  const items=me.role==="admin"?[["v","pin","venues"],["e","cal","events"],["u","users","users"],["r","chart","reports",[["r1","cal","byEvents"],["r2","user","byUsers"]]],["y","wallet","pay",[["y1","user","payByWorker"],["y2","cal","payByEvent"]]],["me","user","myPage",pi]]:pi;
+  $("nav").innerHTML=items.map(([k,i,l,sub])=>{
+    if(sub)return `<div class="dd"><button class="nv${sub.some(x=>x[0]===cur)?" on":""}" data-dd="${k}">${ic(i)}<span>${t(l)}</span>${ic("down")}${k==="me"&&offerN?`<span class="badge">${offerN}</span>`:""}</button>${ddOpen===k?`<div class="ddm">`+sub.map(([k2,i2,l2])=>`<button class="nv${cur===k2?" on":""}" data-go="${k2}">${ic(i2)}<span>${t(l2)}</span>${k2==="p"&&offerN?`<span class="badge">${offerN}</span>`:""}</button>`).join("")+`</div>`:""}</div>`;
+    const n=k==="u"?pendingN:k==="e"?pendingR:k==="p"?offerN:0;
+    return `<button class="nv${cur===k?" on":""}" data-go="${k}">${ic(i)}<span>${t(l)}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}).join("");
+}
+function go(p){
+  cur=p;ddOpen=null;if(p==="y1"||p==="y2")pg.y=1;
+  const sec={v:"pg-v",e:"pg-e",u:"pg-u",r1:"pg-r",r2:"pg-r",y1:"pg-y",y2:"pg-y",p:"pg-p",m:"pg-m"}[p];
+  ["pg-v","pg-e","pg-u","pg-r","pg-y","pg-p","pg-m"].forEach(i=>$(i).hidden=i!==sec);
+  $("r1b").hidden=p!=="r1";$("r2b").hidden=p!=="r2";
+  $("toast").hidden=true;setTitle();render();window.scrollTo(0,0);
+}
+
+const RS={pending:["rPending","mut"],approved:["approved","ok"],rejected:["rRejected","bad"],accepted:["rAccepted","ok"],declined:["rDeclined","mut"],cancelled:["rCancelled","mut"],revoked:["rRevoked","bad"],added:["rAdded","ok"]};
+const AS={offered:["sOffered","mut"],accepted:["sAccepted","ok"],declined:["sDeclined","mut"],pending:["sPending",""],approved:["approved","ok"],rejected:["rRejected","bad"],cancelled:["sCancelled","bad"],revoked:["sRevoked","bad"],added:["sAdded","ok"]};
+
+async function load(){D=await api("GET","/api/data");if(!es)checkNew();render()}
+function render(){render0();labelTables()}
+function render0(){
+  const adm=me.role==="admin",live=D.events.filter(e=>!e.deleted).sort(cmp);
+  pendingN=adm?(D.users||[]).filter(u=>!u.approved).length:0;
+  pendingR=adm?D.reqs.filter(r=>r.kind==="apply"&&r.status==="pending"&&live.some(e=>e.id===r.eventId)).length:0;
+  offerN=D.reqs.filter(r=>r.userId===me.id&&r.status==="offered"&&live.some(e=>e.id===r.eventId&&!e.ended)).length;
+  buildNav();
+  /* ---- növbə seçimi ---- */
+  const wdv=$("wd").value,all0=live.filter(e=>!e.ended&&(!wdv||e.date===wdv)),myq=id=>adm?null:D.reqs.find(r=>r.eventId===id&&r.userId===me.id);
+  if(selEv&&!live.some(e=>e.id===selEv&&!e.ended))selEv=null;
+  const wpgH=pager("w",all0.length),wl=all0.slice((pg.w-1)*PG,pg.w*PG);$("wpg").innerHTML=wpgH;
+  $("elist").innerHTML=wl.length?wl.map(e=>{
+    const q=myq(e.id),canPick=adm||!q||q.status==="offered",rs=q&&RS[q.status];
+    const right=canPick?`<button class="p" data-pick="${e.id}">${t(e.id===selEv?"picked":"pick")}</button>`:`<span class="${rs[1]}">${t(rs[0])}</span>`+(q.status==="pending"?` <button class="l d" data-rcancel="${q.id}">${t("cancelReq")}</button>`:"")+(ACT.includes(q.status)?cx(q):"");
+    return `<div class="ev${e.id===selEv?" sel":""}"><div><b>${esc(e.name)}</b> ${q&&q.status==="offered"?`<span class="ok">${t("offeredYou")}</span>`:""}<div class="mut">${esc(venName(e.venueId))}, ${fd(e.date)}, ${e.start}–${e.end}, ${D.counts[e.id]||0} / ${e.needed} ${t("ppl")}</div>${e.comment?`<div class="cmt">${esc(e.comment)}</div>`:""}${scx(q)}</div><div>${right}</div></div>`}).join(""):`<span class="mut">${t("noEv")}</span>`;
+  const se=selEv&&D.events.find(x=>x.id===selEv),isOffer=!adm&&se&&(myq(se.id)||{}).status==="offered";
+  $("wsel").hidden=!selEv;if(se)$("wseln").textContent=se.name;
+  $("wsave").hidden=isOffer;$("wsave").textContent=t(adm?"signup":"applyBtn");
+  $("wacc").hidden=!isOffer;$("wdec").hidden=!isOffer;$("wacc").textContent=t("accBtn");$("wdec").textContent=t("decBtn");
+  /* ---- mənə gələn təkliflər: tarixdən asılı olmayaraq hamısı görünür ---- */
+  const mq=D.reqs.filter(r=>r.userId===me.id),pairs=st=>mq.filter(r=>r.status===st).map(r=>({r,e:live.find(e=>e.id===r.eventId)})).filter(o=>o.e&&!o.e.ended).sort((a,b)=>cmp(a.e,b.e));
+  const offs=pairs("offered"),revs=pairs("revoked");
+  $("offcard").hidden=!(offs.length||revs.length);
+  $("offh").textContent=t("myOffers")+(offs.length?" ("+offs.length+")":"");
+  $("offers").innerHTML=offs.map(({r,e})=>`<div class="ev"><div><b>${esc(e.name)}</b> <span class="ok">${t("offeredYou")}</span><div class="mut">${esc(venName(e.venueId))}, ${fd(e.date)}, ${e.start}–${e.end}</div>${e.comment?`<div class="cmt">${esc(e.comment)}</div>`:""}</div><div><button class="b" style="margin:0" data-oacc="${r.id}">${t("accBtn")}</button> <button class="p" data-odec="${r.id}">${t("decBtn")}</button> <button class="l" data-opick="${e.id}">${t("chTime")}</button></div></div>`).join("")+revs.map(({r,e})=>`<div class="note warn"><b>${t("rRevoked")}</b>: ${esc(e.name)}, ${fd(e.date)}, ${e.start}–${e.end}</div>`).join("");
+  /* ---- mənim növbələrim ---- */
+  const all=D.shifts.filter(s=>s.workerId===me.id).sort(cmp);
+  const flt={all:()=>true,unpaid:s=>!s.deleted&&!s.paid,edited:s=>s.edited&&!s.deleted,deleted:s=>!!s.deleted,paid:s=>s.paid&&!s.deleted};
+  $("stabs").innerHTML=["all","unpaid","edited","deleted","paid"].map(k=>`<button class="tab${mtab===k?" on":""}" data-mt="${k}">${t("t_"+k)} (${all.filter(flt[k]).length})</button>`).join("");
+  const rows=all.filter(flt[mtab]),act=all.filter(s=>!s.deleted),tot=act.reduce((x,s)=>x+mins(s),0),ptot=act.filter(s=>s.paid).reduce((x,s)=>x+mins(s),0);
+  const sbx=act.filter(s=>s.scan&&!(D.events.find(e=>e.id===s.eventId)||{}).ended);
+  $("scanbox").innerHTML=sbx.length?`<div class="note"><b>${t("scanBox")}</b>`+sbx.map(s=>`<div>${esc(evName(s.eventId))}, ${fd(s.date)}: ${scanTxt(s.scan)}</div>`).join("")+`</div>`:"";
+  $("mine").innerHTML=rows.length?`<table><tr><th>${t("cEvent")}</th><th>${t("venue")}</th><th>${t("date")}</th><th>${t("cTime")}</th><th>${t("cDur")}</th><th>${t("sScan")}</th><th>${t("cStatus")}</th><th></th></tr>`+rows.map(s=>`<tr class="${s.deleted?"grey":""}"><td>${esc(evName(s.eventId))}</td><td>${esc(evVen(s.eventId))}</td><td>${fd(s.date)}</td><td>${s.start}–${s.end}</td><td>${durX(s)}</td><td>${scanTxt(s.scan)}</td><td class="st">${bd(s,false)}</td><td class="st">${!s.deleted&&!s.edited&&!s.paid?`<button class="l d" data-rm="${s.id}">${t("del")}</button>`:""}</td></tr>`).join("")+`<tr><td colspan="4"><b>${t("total")}</b></td><td colspan="4"><b>${dur(tot)}</b> <span class="mut">(${t("paidH")}: ${dur(ptot)}; ${t("unpaidH",{h:dur(tot-ptot)})})</span></td></tr></table>`:`<span class="mut">${t("noShifts")}</span>`;
+  if(!adm)return;
+  /* ---- istifadəçilər ---- */
+  const us=(D.users||[]).slice().sort((a,b)=>(a.approved-b.approved)||a.name.localeCompare(b.name));
+  $("usr").innerHTML=us.length?`<table><tr><th>${t("first")}</th><th>${t("last")}</th><th>${t("phoneCol")}</th><th>${t("roleT")}</th><th>${t("cStatus")}</th><th></th></tr>`+us.map(u=>`<tr><td>${esc(u.first)}</td><td>${esc(u.last)}</td><td>${esc(fp(u.phone))}</td><td>${t(u.role==="admin"?"roleAdmin":"roleWorker")}</td><td class="${u.approved?"ok":"bad"}">${t(u.approved?"approved":"awaiting")}</td><td>${u.approved?`<button class="l" data-pw="${u.id}">${t("chPw")}</button>${u.id===me.id?"":`<button class="l d" data-udel="${u.id}">${t("del")}</button>`}`:`<button class="l" data-ok="${u.id}">${t("approve")}</button><button class="l d" data-udel="${u.id}">${t("reject")}</button>`}</td></tr>`).join("")+`</table>`:`<span class="mut">${t("noUsers")}</span>`;
+  /* ---- məkanlar ---- */
+  const vo=D.venues.map(v=>[v.id,v.name]);
+  setSel("ev",opts(vo,t("choose2")));setSel("fev",opts(vo,t("all")));setSel("rv",opts(vo,t("all")));
+  $("vlist").innerHTML=D.venues.length?`<table>`+D.venues.map(v=>`<tr><td>${esc(v.name)}</td><td><button class="l d" data-vdel="${v.id}">${t("del")}</button></td></tr>`).join("")+`</table>`:`<span class="mut">${t("noVenues")}</span>`;
+  /* ---- tədbir formu: təklif ediləcək işçilər ---- */
+  $("einvw").hidden=emode()!=="offer";
+  const apv=(D.users||[]).filter(u=>u.approved),eoq=editId?D.reqs.filter(r=>r.eventId===editId):[];
+  const need=+$("ec").value||0;$("invcnt").textContent=t("invCount",{n:invSel.size,m:need});$("invcnt").className=invSel.size>need?"bad":"mut";
+  $("einv").innerHTML=apv.length?apv.map(u=>{const q=eoq.find(r=>r.userId===u.id),lock=q&&q.status!=="offered",lbl=!q||q.status==="offered"?"":(q.kind==="offer"&&q.status==="accepted")?t("invLocked"):t(AS[q.status][0]);return `<label class="ck"><input type="checkbox" data-inv="${u.id}"${invSel.has(u.id)?" checked":""}${lock?" disabled":""}> ${esc(u.name)}${u.role==="admin"?` <b class="mut">(${t("roleAdmin")})</b>`:""} <span class="mut">${esc(fp(u.phone))}${lbl?" · "+esc(lbl):""}</span></label>`}).join(""):`<span class="mut">${t("noApproved")}</span>`;
+  const accL=editId?D.reqs.filter(r=>r.eventId===editId&&ACT.includes(r.status)):[];
+  $("eaccw").hidden=!accL.length;
+  $("eacc").innerHTML=accL.map(r=>`<div class="ev"><div><b>${esc(r.userName)}</b> <span class="mut">${r.start?r.start+"–"+r.end:""}</span></div><button class="p" data-revoke="${r.id}">${t("revoke")}</button></div>`).join("");
+  /* ---- tədbirlər ---- */
+  const fn=$("fen").value.trim().toLowerCase(),fv=$("fev").value,fa=$("ff").value||"0000",fb=$("ft").value||"9999";
+  const evs=live.filter(e=>(!fn||e.name.toLowerCase().includes(fn))&&(!fv||e.venueId===fv)&&e.date>=fa&&e.date<=fb);
+  const info=e=>{const sh=D.shifts.filter(s=>s.eventId===e.id&&!s.deleted);return{m:mins(e),w:sh.reduce((x,s)=>x+mins(s),0),X:sh.map(extraOf).reduce((a,b)=>a+b,0)}};
+  let tm_=0,tw=0,tx=0;evs.forEach(e=>{const i=info(e);tm_+=i.m;tw+=i.w;tx+=i.X});
+  const epgH=pager("e",evs.length),pe=evs.slice((pg.e-1)*PG,pg.e*PG);$("evpg").innerHTML=epgH;
+  $("evs").innerHTML=evs.length?`<table><tr><th>${t("cEvent")}</th><th>${t("venue")}</th><th>${t("date")}</th><th>${t("cTime")}</th><th>${t("cDur")}</th><th>${t("typeCol")}</th><th>${t("workers")}</th><th>${t("workHours")}</th><th></th></tr>`+pe.map(e=>{
+    const c=D.counts[e.id]||0,m=mins(e),sh=D.shifts.filter(s=>s.eventId===e.id&&!s.deleted),w=sh.reduce((x,s)=>x+mins(s),0),xs=sh.map(extraOf),X=xs.reduce((a,b)=>a+b,0),N=xs.filter(v=>v>0).length;
+    const qs=D.reqs.filter(r=>r.eventId===e.id),pc=qs.filter(r=>r.kind==="apply"&&r.status==="pending").length;
+    let out=`<tr><td>${esc(e.name)}${e.ended?` <span class="mut">(${t("past")})</span>`:""}${e.comment?`<div class="cmt">${esc(e.comment)}</div>`:""}</td><td>${esc(venName(e.venueId))}</td><td>${fd(e.date)}</td><td>${e.start}–${e.end}${X?` <span class="ok">${t("extraN",{h:dur(X),n:N})}</span>`:""}</td><td>${dur(m)}</td><td>${t(e.mode==="offer"?"kOffer":"kOpen")}${e.mode==="offer"?` (${(e.invited||[]).length})`:""}${e.released?` <span class="mut">(${t("released")})</span>`:""}</td><td class="${c>=e.needed?"ok":"bad"}">${c} / ${e.needed}</td><td>${dur(w)}</td><td><button class="l" data-ereq="${e.id}">${t("reqsBtn")}${pc?` <span class="badge">${pc}</span>`:""} ${openE[e.id]?"▾":"▸"}</button><button class="l" data-ed="${e.id}">${t("edit")}</button><button class="l d" data-del="${e.id}">${t("del")}</button></td></tr>`;
+    if(openE[e.id]){
+      const rs=qs.slice().sort((a,b)=>(a.n||9999)-(b.n||9999)||a.at-b.at);
+      out+=`<tr><td colspan="9"><div class="lb">`+(rs.length?`<table><tr><th>№</th><th>${t("worker")}</th><th>${t("phoneCol")}</th><th>${t("typeCol")}</th><th>${t("cStatus")}</th><th>${t("cTime")}</th><th>${t("sScan")}</th><th></th></tr>`+rs.map(q=>{const u=(D.users||[]).find(x=>x.id===q.userId)||{},a=AS[q.status];return `<tr><td>${q.n||""}</td><td>${esc(q.userName)}</td><td>${q.kind==="guest"?t("guestPh"):esc(fp(u.phone))}</td><td>${t(q.kind==="offer"?"kOffer":q.kind==="admin"?"roleAdmin":q.kind==="guest"?"kGuest":"kApply")}</td><td class="${a[1]}">${t(a[0])}</td><td>${q.start?q.start+"–"+q.end:""}</td><td>${q.n&&e.scanner?`<code>${esc(e.scanner.base)}-${q.n} / ${esc(e.scanner.password)}</code>`:""}</td><td>${q.kind==="apply"&&q.status==="pending"?`<button class="l" data-dy="${q.id}">${t("approve")}</button><button class="l d" data-dn="${q.id}">${t("reject")}</button>`:ACT.includes(q.status)?`<button class="l d" data-revoke="${q.id}">${t("revoke")}</button>`:`<button class="l d" data-rdel="${q.id}">${t("del")}</button>`}</td></tr>`}).join("")+`</table>`:`<span class="mut">${t("noReqs")}</span>`)+(e.scanner?`<p class="mut">${t("scanT")}: <code>${esc(e.scanner.base)}-N / ${esc(e.scanner.password)}</code></p>`:"")+`</div></td></tr>`;
+    }
+    return out}).join("")+`<tr><td colspan="3"><b>${t("evTotal",{n:evs.length})}</b></td><td>${tx?`<span class="ok">${t("extra",{h:dur(tx)})}</span>`:""}</td><td><b>${dur(tm_)}</b></td><td></td><td></td><td><b>${dur(tw)}</b></td><td></td></tr></table>`:`<span class="mut">${t(live.length?"nothing":"noEvents")}</span>`;
+  const ae=addEv&&live.find(e=>e.id===addEv);$("addcard").hidden=!ae;
+  if(ae){$("addh").textContent=t("addH")+": "+ae.name;
+    const cand=(D.users||[]).filter(u=>u.approved&&!D.shifts.some(s=>s.eventId===ae.id&&s.workerId===u.id&&!s.deleted));
+    setSel("addu",opts(cand.map(u=>[u.id,u.name+(u.role==="admin"?" ("+t("roleAdmin")+")":"")+" "+fp(u.phone)]),t("pickWorker")));
+    $("gnames").innerHTML=[...new Set(D.reqs.filter(r=>r.kind==="guest").map(r=>r.userName))].map(n=>`<option value="${esc(n)}">`).join("")}
+  const nr=$("nur"),nv=nr.value||"worker";nr.innerHTML=`<option value="worker">${t("roleWorker")}</option><option value="admin">${t("roleAdmin")}</option>`;nr.value=nv;
+  renderPay();
+  /* ---- hesabatlar ---- */
+  const eo=live.map(e=>[e.id,e.name+" ("+fd(e.date)+")"]);
+  setSel("rev",opts(eo,t("all")));setSel("se",opts(eo,t("choose2")));
+  setSel("rst",opts([["unpaid",t("sUnpaid")],["paid",t("sPaid")],["edited",t("sEdited")],["deleted",t("sDeleted")]],t("all")));
+  $("csv").href="/api/report.csv?"+new URLSearchParams({from:$("rf").value,to:$("rt").value,event:$("rev").value,venue:$("rv").value,worker:$("rw").value.trim(),status:$("rst").value,sort:cur==="r1"?"event":"",lang});
+  const rr=filt(),sum=l=>l.filter(s=>!s.deleted).reduce((x,s)=>x+mins(s),0);
+  $("rsum").textContent=t("found",{n:rr.filter(s=>!s.deleted).length,h:dur(sum(rr))});
+  const acts=s=>s.deleted?`<button class="l" data-srest="${s.id}">${t("restore")}</button>`:`<button class="l" data-sed="${s.id}">${t("edit")}</button><button class="l" data-pay="${s.id}" data-to="${s.paid?0:1}">${t(s.paid?"unpayBtn":"payBtn")}</button><button class="l d" data-sdel="${s.id}">${t("del")}</button>`;
+  const tr=(s,cells)=>`<tr class="${s.deleted?"grey":""}">${cells}<td class="st">${bd(s,true)}</td><td class="st">${acts(s)}</td></tr>`;
+  const none=`<span class="mut">${t("nothing")}</span>`;
+  const gu={};rr.forEach(s=>(gu[s.workerId]=gu[s.workerId]||{id:s.workerId,name:s.workerName,l:[]}).l.push(s));
+  $("rep2").innerHTML=Object.values(gu).sort((a,b)=>a.name.localeCompare(b.name)).map(w=>{
+    w.l.sort(cmp);const k="u:"+w.id,o=openR[k],un=w.l.filter(s=>!s.deleted&&!s.paid).reduce((x,s)=>x+mins(s),0),xs=w.l.reduce((x,s)=>x+extraOf(s),0);
+    return `<div class="li" data-rt="${esc(k)}"><span><span>${o?"▾":"▸"}</span> <b>${esc(w.name)}</b></span><span class="sm"><span class="mut">${t("shiftsN",{n:w.l.filter(s=>!s.deleted).length})}</span><span>${t("wTotal",{h:dur(sum(w.l))})}</span>${xs?`<span class="ok">${t("extra",{h:dur(xs)})}</span>`:""}${un?`<span class="bad">${t("unpaidH",{h:dur(un)})}</span><button class="l" data-payall="${esc(w.id)}">${t("payAll")}</button>`:""}</span></div>`+
+    (o?`<div class="tw lb"><table><tr><th>${t("cEvent")}</th><th>${t("venue")}</th><th>${t("date")}</th><th>${t("cStart")}</th><th>${t("cEnd")}</th><th>${t("cDur")}</th><th>${t("cStatus")}</th><th></th></tr>`+w.l.map(s=>tr(s,`<td>${esc(evName(s.eventId))}</td><td>${esc(evVen(s.eventId))}</td><td>${fd(s.date)}</td><td>${s.start}</td><td>${s.end}</td><td>${durX(s)}</td>`)).join("")+`</table></div>`:"");
+  }).join("")||none;
+  const ge={};rr.forEach(s=>(ge[s.eventId]=ge[s.eventId]||{id:s.eventId,l:[]}).l.push(s));
+  $("rep1").innerHTML=Object.values(ge).map(g=>Object.assign(g,{e:D.events.find(x=>x.id===g.id)||{name:"—",date:"",start:"",end:"",venueId:""}})).sort((a,b)=>(a.e.date+a.e.start).localeCompare(b.e.date+b.e.start)).map(g=>{
+    g.l.sort((a,b)=>a.workerName.localeCompare(b.workerName));const k="e:"+g.id,o=openR[k],xs=g.l.reduce((x,s)=>x+extraOf(s),0),e=g.e;
+    return `<div class="li" data-rt="${esc(k)}"><span><span>${o?"▾":"▸"}</span> <b>${esc(e.name)}</b> <span class="mut">${esc(venName(e.venueId))}, ${fd(e.date)}, ${e.start}–${e.end}</span></span><span class="sm"><span class="mut">${t("workersN",{n:g.l.filter(s=>!s.deleted).length})}</span><span>${t("wTotal",{h:dur(sum(g.l))})}</span>${xs?`<span class="ok">${t("extra",{h:dur(xs)})}</span>`:""}</span></div>`+
+    (o?`<div class="tw lb"><table><tr><th>${t("worker")}</th><th>${t("cStart")}</th><th>${t("cEnd")}</th><th>${t("cDur")}</th><th>${t("cStatus")}</th><th></th></tr>`+g.l.map(s=>tr(s,`<td>${esc(s.workerName)}</td><td>${s.start}</td><td>${s.end}</td><td>${durX(s)}</td>`)).join("")+`</table></div>`:"");
+  }).join("")||none;
+}
+function renderPay(){
+  if(cur!=="y1"&&cur!=="y2")return;
+  const byE=cur==="y2",q=$("yq").value.trim().toLowerCase(),only=$("yu").checked;
+  $("yql").textContent=t(byE?"evByName":"rWorker");
+  const act=D.shifts.filter(s=>!s.deleted),mm=l=>l.reduce((x,s)=>x+mins(s),0);
+  const tbl=(head,rows)=>`<div class="tw lb"><table><tr>${head.map(h=>`<th>${t(h)}</th>`).join("")}<th>${t("cStatus")}</th><th></th></tr>${rows}</table></div>`;
+  const row=(s,cells)=>`<tr>${cells}<td class="st">${s.paid?`<span class="ok">${t("paid")}</span>`:`<span class="bad">${t("sUnpaid")}</span>`}</td><td class="st"><button class="l" data-pay="${s.id}" data-to="${s.paid?0:1}">${t(s.paid?"unpayBtn":"payBtn")}</button></td></tr>`;
+  if(!byE){
+    const g={};act.forEach(s=>(g[s.workerId]=g[s.workerId]||{id:s.workerId,name:s.workerName,l:[]}).l.push(s));
+    const ws=Object.values(g).filter(w=>(!q||w.name.toLowerCase().includes(q))&&(!only||w.l.some(s=>!s.paid))).sort((a,b)=>a.name.localeCompare(b.name));
+    const ph=pager("y",ws.length,10),pw=ws.slice((pg.y-1)*10,pg.y*10);$("ypg").innerHTML=ph;
+    $("yrep").innerHTML=pw.map(w=>{w.l.sort(cmp);const k="y:"+w.id,o=openR[k],un=mm(w.l.filter(s=>!s.paid)),pd=mm(w.l.filter(s=>s.paid)),show=only?w.l.filter(s=>!s.paid):w.l;
+      return `<div class="li" data-rt="${esc(k)}"><span><span>${o?"▾":"▸"}</span> <b>${esc(w.name)}</b></span><span class="sm"><span class="mut">${t("shiftsN",{n:w.l.length})}</span>${un?`<span class="bad">${t("unpaidH",{h:dur(un)})}</span><button class="l" data-ypay="${esc(w.id)}">${t("payAll")}</button>`:`<span class="ok">${t("noUnpaid")}</span>`}<span class="mut">${t("paidN",{h:dur(pd)})}</span></span></div>`+
+      (o?tbl(["cEvent","venue","date","cTime","cDur"],show.map(s=>row(s,`<td>${esc(evName(s.eventId))}</td><td>${esc(evVen(s.eventId))}</td><td>${fd(s.date)}</td><td>${s.start}–${s.end}</td><td>${durX(s)}</td>`)).join("")):"")}).join("")||`<span class="mut">${t(only?"noUnpaid":"nothing")}</span>`;
+  }else{
+    const g={};act.forEach(s=>(g[s.eventId]=g[s.eventId]||{id:s.eventId,l:[]}).l.push(s));
+    const es=Object.values(g).map(x=>Object.assign(x,{e:D.events.find(z=>z.id===x.id)||{name:"—",date:"",start:"",end:"",venueId:""}})).filter(x=>(!q||x.e.name.toLowerCase().includes(q))&&(!only||x.l.some(s=>!s.paid))).sort((a,b)=>(a.e.date+a.e.start).localeCompare(b.e.date+b.e.start));
+    const ph=pager("y",es.length),pe2=es.slice((pg.y-1)*PG,pg.y*PG);$("ypg").innerHTML=ph;
+    $("yrep").innerHTML=pe2.map(x=>{const e=x.e,k="z:"+x.id,o=openR[k],un=mm(x.l.filter(s=>!s.paid)),pd=mm(x.l.filter(s=>s.paid)),npd=x.l.filter(s=>s.paid).length,show=(only?x.l.filter(s=>!s.paid):x.l).slice().sort((a,b)=>a.workerName.localeCompare(b.workerName));
+      return `<div class="li" data-rt="${esc(k)}"><span><span>${o?"▾":"▸"}</span> <b>${esc(e.name)}</b> <span class="mut">${esc(venName(e.venueId))}, ${fd(e.date)}, ${e.start}–${e.end}</span></span><span class="sm"><span class="mut">${t("workersN",{n:x.l.length})}</span>${un?`<span class="bad">${t("unpaidH",{h:dur(un)})}</span><button class="b" style="margin:0;padding:6px 12px" data-paye="${x.id}">${t("payAllEv")}</button>`:`<span class="ok">${t("noUnpaid")}</span>`}<span class="mut">${t("paidN",{h:dur(pd)})}</span>${npd?`<button class="l" data-unpaye="${x.id}">${t("unpayAllEv")}</button>`:""}</span></div>`+
+      (o?tbl(["worker","cStart","cEnd","cDur"],show.map(s=>row(s,`<td>${esc(s.workerName)}</td><td>${s.start}</td><td>${s.end}</td><td>${durX(s)}</td>`)).join("")):"")}).join("")||`<span class="mut">${t(only?"noUnpaid":"nothing")}</span>`;
+  }
+}
+function filt(){
+  const w=$("rw").value.trim().toLowerCase(),e=$("rev").value,v=$("rv").value,f=$("rf").value||"0000",to=$("rt").value||"9999",st=$("rst").value;
+  return D.shifts.filter(s=>s.date>=f&&s.date<=to&&(!e||s.eventId===e)&&(!w||s.workerName.toLowerCase().includes(w))&&(!v||(D.events.find(x=>x.id===s.eventId)||{}).venueId===v)&&(!st||(st==="deleted"?!!s.deleted:!s.deleted&&(st==="paid"?!!s.paid:st==="unpaid"?!s.paid:!!s.edited))));
+}
+["rw","rev","rv","rf","rt","rst"].forEach(i=>$(i).oninput=render);
+["fen","fev","ff","ft"].forEach(i=>$(i).oninput=()=>{pg.e=1;render()});
+$("wd").oninput=()=>{pg.w=1;render()};
+$("wdclr").onclick=()=>{$("wd").value="";pg.w=1;render()};
+$("fclear").onclick=()=>{["fen","fev","ff","ft"].forEach(i=>$(i).value="");pg.e=1;render()};
+$("rclear").onclick=()=>{["rw","rev","rv","rf","rt","rst"].forEach(i=>$(i).value="");render()};
+$("invall").onclick=()=>{ // lazım olan işçi sayı qədər avtomatik seç / təmizlə
+  const need=+$("ec").value||0,eoq=editId?D.reqs.filter(r=>r.eventId===editId):[];
+  const free=(D.users||[]).filter(u=>u.approved&&!eoq.some(r=>r.userId===u.id&&r.status!=="offered")).map(u=>u.id);
+  if(free.some(i=>invSel.has(i)))free.forEach(i=>invSel.delete(i));else for(const i of free){if(invSel.size>=need)break;invSel.add(i)}
+  $("emsg").textContent="";render();
+};
+$("ec").oninput=render;
+$("yq").oninput=()=>{pg.y=1;render()};$("yu").onchange=()=>{pg.y=1;render()};
+$("nugo").onclick=async()=>{const m=$("numsg");try{await api("POST","/api/users",{first:$("nuf").value,last:$("nul").value,phone:$("nup").value,password:$("nupw").value,role:$("nur").value});["nuf","nul","nup","nupw"].forEach(i=>$(i).value="");m.className="ok";m.textContent=t("userCreated");load()}catch(e){m.className="bad";m.textContent=e.message}};
+$("addgg").onclick=async()=>{const m=$("addmsg"),g=$("addg").value.trim();if(g.length<2){m.textContent=t("e_invalid");return}try{await api("POST","/api/events/"+addEv+"/add",{guest:g,start:$("adds").value,end:$("addf").value});m.textContent="";$("addg").value="";load()}catch(e){m.textContent=e.message}};
+$("addgo").onclick=async()=>{const m=$("addmsg"),u=$("addu").value;if(!u){m.textContent=t("pickWorker");return}try{await api("POST","/api/events/"+addEv+"/add",{userId:u,start:$("adds").value,end:$("addf").value});m.textContent="";$("addu").value="";load()}catch(e){m.textContent=e.message}};
+document.addEventListener("change",ev=>{const el=ev.target;
+  if(el.dataset&&el.dataset.inv){if(el.checked){if(invSel.size>=(+$("ec").value||0)){el.checked=false;$("emsg").textContent=t("e_too_many");return}invSel.add(el.dataset.inv)}else invSel.delete(el.dataset.inv);$("emsg").textContent="";render()}
+  if(el.name==="emode")render();
+});
+
+$("wsave").onclick=async()=>{
+  const m=$("wmsg"),adm=me.role==="admin";
+  if(!selEv){m.className="bad";m.textContent=t("pickFirst");return}
+  try{
+    if(adm)await api("POST","/api/shifts",{eventId:selEv,date:(D.events.find(x=>x.id===selEv)||{}).date,start:$("ws").value,end:$("wf").value});
+    else await api("POST","/api/requests",{eventId:selEv,start:$("ws").value,end:$("wf").value});
+    m.className="ok";m.textContent=t(adm?"saved":"applied");selEv=null;load()}
+  catch(e){m.className="bad";m.textContent=e.message}
+};
+async function respond(acc){
+  const m=$("wmsg"),q=D.reqs.find(r=>r.eventId===selEv&&r.userId===me.id);
+  if(!q)return;
+  try{await api("POST","/api/requests/"+q.id+"/respond",{accept:acc,start:$("ws").value,end:$("wf").value});selEv=null;await load();m.className="ok";const sh=acc&&D.shifts.find(s=>s.reqId===q.id);m.innerHTML=acc?esc(t("saved"))+(sh&&sh.scan?" — "+esc(t("sScan"))+": "+scanTxt(sh.scan):""):""}
+  catch(e){m.className="bad";m.textContent=e.message}
+}
+$("wacc").onclick=()=>respond(true);
+$("wdec").onclick=()=>{if(confirm(t("confDecline")))respond(false)};
+function resetForm(){
+  editId=null;["en","ed","es","ef","ev","escb","escp","ecm"].forEach(i=>$(i).value="");$("ec").value=10;invSel=new Set();
+  document.querySelector("input[name=emode][value=offer]").checked=true;document.querySelectorAll("input[name=emode]").forEach(r=>r.disabled=false);
+  ahSet();$("ecancel").hidden=true;$("emsg").textContent="";render();
+}
+$("ecancel").onclick=resetForm;
+$("esave").onclick=async()=>{
+  const b={comment:$("ecm").value,mode:emode(),invited:[...invSel],scanBase:$("escb").value,scanPass:$("escp").value,venueId:$("ev").value,name:$("en").value,date:$("ed").value,start:$("es").value,end:$("ef").value,needed:$("ec").value};
+  if(!b.venueId){$("emsg").textContent=t("pickVenue");return}
+  try{await api(editId?"PUT":"POST",editId?"/api/events/"+editId:"/api/events",b);resetForm();load()}catch(e){$("emsg").textContent=e.message}
+};
+$("scancel").onclick=()=>{editShift=null;$("sc").hidden=true};
+$("ssave").onclick=async()=>{try{await api("PUT","/api/shifts/"+editShift,{eventId:$("se").value,date:$("sd").value,start:$("ss").value,end:$("sf").value});$("sc").hidden=true;editShift=null;load()}catch(e){$("smsg").textContent=e.message}};
+$("vadd").onclick=async()=>{try{await api("POST","/api/venues",{name:$("vn").value});$("vn").value="";$("vmsg").textContent="";load()}catch(e){$("vmsg").textContent=e.message}};
+
+document.addEventListener("click",async ev=>{
+  const el=ev.target,d=el.dataset;
+  try{
+    if(d.lg){lang=d.lg;try{localStorage.setItem("lang",lang)}catch(e){}applyLang();if(bellState==="on")pushResub();return}
+    if(d.pg){const [k,n]=d.pg.split(":");pg[k]=+n;render();return}
+    const gb=el.closest("[data-go]");if(gb){go(gb.dataset.go);return}
+    const dd=el.closest("[data-dd]");if(dd){const k=dd.dataset.dd;ddOpen=ddOpen===k?null:k;buildNav();return}
+    if(ddOpen&&!el.closest(".dd")){ddOpen=null;buildNav()}
+    const row=el.closest("[data-rt]");if(row&&!el.closest("button")){openR[row.dataset.rt]=!openR[row.dataset.rt];render();return}
+    const eq=el.closest("[data-ereq]");if(eq){const id=eq.dataset.ereq;openE[id]=!openE[id];addEv=openE[id]?id:(addEv===id?null:addEv);if(addEv===id){const e0=D.events.find(x=>x.id===id);if(e0){$("adds").value=e0.start;$("addf").value=e0.end;$("addmsg").textContent=""}}render();return}
+    if(d.oacc){const r0=D.reqs.find(x=>x.id===d.oacc),e0=r0&&D.events.find(x=>x.id===r0.eventId);
+      if(e0){await api("POST","/api/requests/"+r0.id+"/respond",{accept:true,start:e0.start,end:e0.end});await load();const sh=D.shifts.find(s=>s.reqId===r0.id);$("omsg").hidden=false;$("omsg").innerHTML="<b>"+esc(e0.name)+"</b>: "+esc(t("saved"))+(sh&&sh.scan?" — "+esc(t("sScan"))+": "+scanTxt(sh.scan):"")}}
+    if(d.odec&&confirm(t("confDecline"))){await api("POST","/api/requests/"+d.odec+"/respond",{accept:false});load()}
+    if(d.opick){const e0=D.events.find(x=>x.id===d.opick);if(e0){selEv=e0.id;$("ws").value=e0.start;$("wf").value=e0.end;$("wmsg").textContent="";render();sv($("wsel"))}}
+    if(d.revoke&&confirm(t("confRevoke"))){await api("POST","/api/requests/"+d.revoke+"/revoke");load()}
+    if(d.rdel&&confirm(t("confRdel"))){await api("DELETE","/api/requests/"+d.rdel);load()}
+    if(d.ypay){const ids=D.shifts.filter(s=>s.workerId===d.ypay&&!s.deleted&&!s.paid).map(s=>s.id);if(ids.length&&confirm(t("confPayAll"))){await api("POST","/api/shifts/pay",{ids,paid:true});load()}}
+    if(d.paye&&confirm(t("confPayEv"))){await api("POST","/api/events/"+d.paye+"/pay",{paid:true});load()}
+    if(d.unpaye&&confirm(t("confUnpayEv"))){await api("POST","/api/events/"+d.unpaye+"/pay",{paid:false});load()}
+    if(d.mt){mtab=d.mt;render()}
+    if(d.pick){selEv=d.pick;const e=D.events.find(x=>x.id===selEv);$("ws").value=e.start;$("wf").value=e.end;$("wmsg").textContent="";render()}
+    if(d.rcancel){await api("DELETE","/api/requests/"+d.rcancel);load()}
+    if(d.dy){await api("POST","/api/requests/"+d.dy+"/decide",{approve:true});load()}
+    if(d.dn){await api("POST","/api/requests/"+d.dn+"/decide",{approve:false});load()}
+    if(d.rm&&confirm(t("confDel"))){await api("DELETE","/api/shifts/"+d.rm);load()}
+    if(d.ok){await api("POST","/api/users/"+d.ok+"/approve");load()}
+    if(d.udel&&confirm(t("confUser"))){await api("DELETE","/api/users/"+d.udel);load()}
+    if(d.pw){const p=prompt(t("pwPrompt"));if(p){await api("POST","/api/users/"+d.pw+"/password",{password:p});alert(t("pwDone"))}}
+    if(d.vdel&&confirm(t("confVenue"))){await api("DELETE","/api/venues/"+d.vdel);load()}
+    if(d.del&&confirm(t("confEvDel"))){await api("DELETE","/api/events/"+d.del);load()}
+    if(d.ed){const v=D.events.find(x=>x.id===d.ed);if(v){
+      editId=v.id;$("en").value=v.name;$("ev").value=v.venueId||"";$("ed").value=v.date;$("es").value=v.start;$("ef").value=v.end;$("ec").value=v.needed;
+      invSel=new Set(D.reqs.filter(r=>r.eventId===v.id&&r.kind==="offer"&&(r.status==="offered"||r.status==="accepted")).map(r=>r.userId));document.querySelector(`input[name=emode][value=${v.mode||"open"}]`).checked=true;document.querySelectorAll("input[name=emode]").forEach(r=>r.disabled=true);
+      $("ecm").value=v.comment||"";$("escb").value=v.scanner?v.scanner.base:"";$("escp").value=v.scanner?v.scanner.password:"";
+      ahSet();$("ecancel").hidden=false;render();sv($("ah"))}}
+    if(d.sed){const x=D.shifts.find(z=>z.id===d.sed);if(x){editShift=x.id;$("sn").value=x.workerName;$("se").value=x.eventId;$("sd").value=x.date;$("ss").value=x.start;$("sf").value=x.end;$("smsg").textContent="";$("sc").hidden=false;sv($("sc"))}}
+    if(d.sdel&&confirm(t("confShift"))){await api("DELETE","/api/shifts/"+d.sdel);load()}
+    if(d.srest){await api("POST","/api/shifts/"+d.srest+"/restore");load()}
+    if(d.pay){await api("POST","/api/shifts/pay",{ids:[d.pay],paid:d.to==="1"});load()}
+    if(d.payall&&confirm(t("confPayAll"))){const ids=filt().filter(s=>s.workerId===d.payall&&!s.deleted&&!s.paid).map(s=>s.id);await api("POST","/api/shifts/pay",{ids,paid:true});load()}
+  }catch(x){alert(x.message)}
+});
+/* ---- səs, push bildiriş və mobil köməkçilər ---- */
+let es=null,ac=null,lastBeep=0,bellState="off",swReg=null,seenN=null,toastT=null;
+function unlockAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}}
+["click","touchstart","keydown"].forEach(n=>document.addEventListener(n,unlockAudio,{passive:true}));
+function beep(){
+  const n=Date.now();if(n-lastBeep<3000)return;lastBeep=n;
+  try{unlockAudio();if(ac){[0,.22,.44].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+d;o.type="sine";o.frequency.value=[880,1175,1568][i];g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(.4,at+.02);g.gain.exponentialRampToValueAtTime(.0001,at+.2);o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.22)})}
+    if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}
+}
+function toast(msg,page){const el=$("toast");el.textContent=msg;el.dataset.go=page;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},9000)}
+function checkNew(){
+  const adm=me.role==="admin",R=D.reqs;
+  const cur=adm?{newApps:R.filter(r=>r.kind==="apply"&&r.status==="pending"),cancelled:R.filter(r=>r.status==="cancelled")}:{newOffers:R.filter(r=>r.status==="offered"),revoked:R.filter(r=>r.status==="revoked")};
+  const sets={};for(const k in cur)sets[k]=new Set(cur[k].map(r=>r.id));
+  if(seenN){const msgs=[];for(const k in sets){const n=[...sets[k]].filter(i=>!seenN[k].has(i)).length;if(n)msgs.push(t(k,{n}))}
+    if(msgs.length){beep();toast(msgs.join(" · "),adm?"e":"p")}}
+  seenN=sets;
+}
+const b64u=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+function setBell(st){bellState=st;const b=$("bell");b.textContent=st==="on"?"🔔":"🔕";b.title=t(st==="on"?"bellOn":"bellOff")}
+async function pushInit(){
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!window.Notification){setBell("na");return}
+  try{
+    swReg=await navigator.serviceWorker.register("/sw.js");
+    navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.type==="push"){beep();load().catch(()=>{})}});
+    const sb=await swReg.pushManager.getSubscription();
+    if(sb&&Notification.permission==="granted"){await api("POST","/api/push/subscribe",{sub:sb.toJSON(),lang});setBell("on")}else setBell("off");
+  }catch(e){setBell("na")}
+}
+async function pushResub(){try{const sb=await swReg.pushManager.getSubscription();if(sb)await api("POST","/api/push/subscribe",{sub:sb.toJSON(),lang})}catch(e){}}
+$("bell").onclick=async()=>{
+  try{
+    if(bellState==="na"||!swReg){alert(t("pushNA"));return}
+    const cu=await swReg.pushManager.getSubscription();
+    if(cu){await api("POST","/api/push/unsubscribe",{endpoint:cu.endpoint});await cu.unsubscribe();setBell("off");return}
+    if(await Notification.requestPermission()!=="granted"){alert(t("pushDenied"));return}
+    const {key}=await api("GET","/api/push/key");if(!key){alert(t("e_server"));return}
+    const sb=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+    await api("POST","/api/push/subscribe",{sub:sb.toJSON(),lang});setBell("on");beep();
+  }catch(e){alert(e.message||t("e_server"))}
+};
+// mobil: cədvəl sətirləri kartlara çevrilir, hər xanaya sütun adı yazılır
+function labelTables(){
+  document.querySelectorAll("#app table").forEach(tb=>{
+    const h=tb.rows[0];if(!h)return;
+    const th=h.cells[0]&&h.cells[0].tagName==="TH",hs=[...h.cells].map(c=>c.tagName==="TH"?c.textContent:"");
+    if(th)h.classList.add("hd");
+    [...tb.rows].forEach(r=>{if(th&&r===h)return;let i=0;[...r.cells].forEach(c=>{if(c.colSpan>1)c.classList.add("full");else if(hs[i])c.dataset.l=hs[i];i+=c.colSpan})});
+  });
+}
+async function start(){
+  try{me=await api("GET","/api/me")}catch(e){return showLogin()}
+  $("login").hidden=true;$("app").hidden=false;$("who").textContent=me.name;
+  cur=me.role==="admin"?"e":"p";
+  await load();go(cur);pushInit();if(window.EventSource){if(es)es.close();es=new EventSource("/api/stream");es.addEventListener("upd",()=>load().catch(()=>{}));es.addEventListener("note",e=>{try{const m=JSON.parse(e.data),x=m[lang]||m.az;beep();toast(x[0]+": "+x[1],m.page)}catch(x){}load().catch(()=>{})})}clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load().catch(()=>{})},20000);
+}
+applyLang();start();
+</script>
+</body>
+</html>
